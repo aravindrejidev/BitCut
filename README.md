@@ -100,10 +100,3 @@ cargo run   -p bitcut-core --release --example cut -- cut movie.mkv clip.mkv 00:
 MIT.
 
 ---
-
-## ഫോണിൽ നിന്ന് മാത്രം ബിൽഡ് ചെയ്യാൻ (മലയാളം)
-
-1. GitHub-ൽ പുതിയ repository ഉണ്ടാക്കുക.
-2. **Add file → Upload files** വഴി `BitCut.zip` അതുപോലെ അപ്‌ലോഡ് ചെയ്ത് Commit ചെയ്യുക.
-3. **Add file → Create new file** → പേര് `.github/workflows/build.yml` → `bitcut-build.yml` ഫയലിലെ ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്ത് Commit ചെയ്യുക. ബിൽഡ് തനിയെ തുടങ്ങും.
-4. **Actions** ടാബിൽ ബിൽഡ് പൂർത്തിയായാൽ **BitCut-apk** ഡൗൺലോഡ് ചെയ്ത് zip തുറന്ന് `app-release.apk` ഇൻസ്റ്റാൾ ചെയ്യുക.
