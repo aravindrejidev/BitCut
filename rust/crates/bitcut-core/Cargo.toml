@@ -1,0 +1,10 @@
+[package]
+name = "bitcut-core"
+version = "0.1.0"
+edition = "2021"
+description = "BitCut core: container probing and lossless (stream-copy) clip cutting for MKV/WebM and MP4/MOV"
+license = "MIT"
+
+# Zero external dependencies on purpose: the whole engine is plain std Rust,
+# so it builds anywhere (Android NDK, desktop, CI) and is easy to audit.
+[dependencies]

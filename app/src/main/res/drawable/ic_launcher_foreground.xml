@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two clip handles with a blade between them, on pure black. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#C6FF3D" android:pathData="M30,34 L38,34 L38,74 L30,74 Z" />
+    <path android:fillColor="#C6FF3D" android:pathData="M70,34 L78,34 L78,74 L70,74 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M51,26 L57,26 L57,82 L51,82 Z" />
+    <path android:fillColor="#C6FF3D" android:pathData="M38,50 L51,50 L51,58 L38,58 Z" />
+    <path android:fillColor="#C6FF3D" android:pathData="M57,50 L70,50 L70,58 L57,58 Z" />
+</vector>

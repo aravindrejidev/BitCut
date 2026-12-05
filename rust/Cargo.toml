@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/bitcut-core", "crates/bitcut-jni"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

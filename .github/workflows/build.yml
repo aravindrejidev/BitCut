@@ -1,0 +1,60 @@
+name: Build BitCut APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # Phone-friendly mode: if only BitCut.zip was uploaded to the repository, unpack it here.
+      - name: Unpack project zip (only when needed)
+        run: |
+          if [ ! -f settings.gradle.kts ]; then
+            zip_file=$(ls -1 *.zip 2>/dev/null | head -n 1 || true)
+            if [ -z "$zip_file" ]; then
+              echo "::error::No project files and no .zip found in the repository root"
+              exit 1
+            fi
+            mkdir -p /tmp/proj
+            unzip -q "$zip_file" -d /tmp/proj
+            root=$(dirname "$(find /tmp/proj -name settings.gradle.kts | head -n 1)")
+            cp -a "$root"/. .
+          fi
+          ls -la
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Engine tests (pure Rust)
+        run: cd rust && cargo test -p bitcut-core --release
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      # Gradle runs `cargo ndk` first (see app/build.gradle.kts), then packages the APK.
+      - name: Build APK
+        run: gradle --no-daemon assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BitCut-apk
+          path: app/build/outputs/apk/release/*.apk

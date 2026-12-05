@@ -1,0 +1,15 @@
+[package]
+name = "bitcut-jni"
+version = "0.1.0"
+edition = "2021"
+description = "JNI bridge between the BitCut Android UI and bitcut-core"
+license = "MIT"
+
+[lib]
+name = "bitcut_jni"
+crate-type = ["cdylib"]
+
+[dependencies]
+bitcut-core = { path = "../bitcut-core" }
+jni = "0.21"
+libc = "0.2"
